@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.set-artifact-name.outputs.name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -40,10 +42,15 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Set unique artifact name
+        id: set-artifact-name
+        run: echo "name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
+          name: ${{ steps.set-artifact-name.outputs.name }}
 
   deploy:
     environment:
@@ -55,3 +62,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}

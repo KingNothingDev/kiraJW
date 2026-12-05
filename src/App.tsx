@@ -21,7 +21,7 @@ import { buildCsvExport } from './utils/calculations';
 
 const STORAGE_KEY = 'simulasi-jw-workspace-v1';
 const DEMO_REF_KEY = 'simulasi-jw-demo-ref-v1';
-const WORKSPACE_VERSION = 2;
+const WORKSPACE_VERSION = 3;
 
 interface SavedWorkspace {
   version?: number;
@@ -88,7 +88,7 @@ export default function App() {
     const savedValid = (initialSource?.timetables || []).filter((g) => allowedIds.has(g.id));
     if (savedValid.length === 0) return DEFAULT_TIMETABLES;
     const byId = new Map(savedValid.map((g) => [g.id, g]));
-    const isV2 = (initialSource?.version ?? 1) >= WORKSPACE_VERSION;
+    const isV2 = (initialSource?.version ?? 1) >= 2;
     return DEFAULT_TIMETABLES.map((def) => {
       const existing = byId.get(def.id);
       if (!existing) return def;
@@ -102,9 +102,18 @@ export default function App() {
   });
   const [activeGridId, setActiveGridId] = useState<TimetableGrid['id']>('sk-t1');
 
-  const [weekDeduction, setWeekDeduction] = useState<WeekDeductionState>(
-    initialSource?.weekDeduction ?? DEFAULT_WEEK_DEDUCTION
-  );
+  const [weekDeduction, setWeekDeduction] = useState<WeekDeductionState>(() => {
+    const base = initialSource?.weekDeduction ?? DEFAULT_WEEK_DEDUCTION;
+    if ((initialSource?.version ?? 1) >= WORKSPACE_VERSION) return base;
+    return {
+      ...base,
+      items: base.items.map((item) =>
+        item.id === 'd1' && item.name === 'Peperiksaan LK2, LK3, LK5, LK6'
+          ? { ...item, name: 'Ujian & Peperiksaan' }
+          : item
+      ),
+    };
+  });
 
   const effectiveDefaults = useMemo(
     () => ({

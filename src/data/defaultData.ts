@@ -167,7 +167,7 @@ export const DEFAULT_SK_SUBJECTS: SkSubject[] = [
 ];
 
 export const DEFAULT_DEDUCTION_ITEMS: DeductionItem[] = [
-  { id: 'd1', name: 'Peperiksaan LK2, LK3, LK5, LK6', dateRange: '', days: 16, notes: '4 hari setiap ujian' },
+  { id: 'd1', name: 'Ujian & Peperiksaan', dateRange: '', days: 16, notes: '4 hari setiap ujian' },
   { id: 'd2', name: 'Sukan Tahunan Sekolah', dateRange: '', days: 1, notes: '' },
   { id: 'd3', name: 'Perkhemahan Tahunan', dateRange: '', days: 1, notes: '' },
   { id: 'd4', name: 'Hari Keputeraan Nabi Muhammad SAW', dateRange: '', days: 1, notes: 'Cuti Umum' },
